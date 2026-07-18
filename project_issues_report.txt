@@ -1,0 +1,44 @@
+# Full Project Issues Report
+
+## 1. Mock Data Remaining
+- client/src/pages/admin/DashboardOverview.jsx – hard‑coded mock statistics (`REVENUE_DATA`, `CATEGORY_DATA`).
+- client/src/pages/admin/DeepAppearanceControl.jsx – mock browser header, navbar, and content sections.
+- client/src/pages/admin/AppearanceSettings.jsx – mock UI sections (browser header, navbar, hero banner, product cards, etc.).
+- client/src/pages/store/OffersPage.jsx – mock countdown timer and placeholder offers.
+- client/src/pages/settings/Support.jsx – `MOCK_TICKETS` array and floating chat mock.
+- client/src/pages/settings/SecuritySettings.jsx – mock alert for account deletion.
+- client/src/pages/store/HomePage.jsx – mock `useTranslation` and mock data.
+
+## 2. Styling Issues
+- Light‑mode hover backgrounds using `hover:bg-[var(--color-background)]` cause text disappearance in several components.
+- Inconsistent CSS variable usage (`bg-[var(--color-background)]` may resolve to white in light mode). Verify all components for proper contrast.
+
+## 3. API Integration Gaps
+- `CartCheckout.jsx` still contains references to mock cart calculations; ensure all logic uses `orderService` / `cartService`.
+- `DynamicAddProduct.jsx` retains old `images` state handling after switching to real upload; clean up unused state and imports.
+
+## 4. Unused / Missing Imports
+- Remove dead imports such as `date-fns` from files that no longer use them.
+- Confirm `uploadMiddleware.js` is only referenced by the product image upload route.
+
+## 5. Routes & Controllers
+- `productRoutes.js` includes `/upload`; verify `protect` and `admin` middleware are applied (they are).
+- `orderController.js` does not generate a token for orders – token generation is already handled elsewhere; no action needed.
+
+## 6. Error Handling & Performance
+- Many `catch` blocks return generic messages; consider adding more specific error details for easier debugging.
+
+## 7. Testing & Lint
+- Run ESLint to ensure no unused variables or other warnings remain.
+
+## 8. SEO & Accessibility
+- Add accessible `aria-label`s to interactive elements and `alt` text to dynamic images.
+- Ensure meta tags (title, description) are present on each page (outside current scope).
+
+---
+**Next Steps:**
+1. Replace mock data with real API calls page‑by‑page.
+2. Audit component styles for dark/light mode consistency.
+3. Clean up dead code and imports.
+4. Verify all protected routes have correct middleware.
+5. Improve error messages where feasible.

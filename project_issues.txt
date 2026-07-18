@@ -1,0 +1,33 @@
+Project Issues Report
+=====================
+
+1. **Mock Data Remaining**
+   - `client/src/pages/admin/DashboardOverview.jsx` – hard‑coded mock statistics.
+   - `client/src/pages/admin/DeepAppearanceControl.jsx` – mock browser header, navbar, and content sections.
+   - `client/src/pages/admin/AppearanceSettings.jsx` – multiple mock UI sections (browser header, navbar, hero banner, product cards, etc.).
+   - `client/src/pages/store/OffersPage.jsx` – mock countdown timer and placeholder offers.
+   - `client/src/pages/settings/Support.jsx` – `MOCK_TICKETS` array and floating chat mock.
+   - `client/src/pages/settings/SecuritySettings.jsx` – mock alert for account deletion.
+   - `client/src/pages/store/HomePage.jsx` – mock `useTranslation` and mock data.
+   - `client/src/pages/admin/DeepAppearanceControl.jsx` – mock content as above.
+2. **Styling Issues**
+   - Light mode hover background causing text disappearance (fixed in Navbar, but verify other components using `hover:bg-[var(--color-background)]`).
+   - Inconsistent use of CSS variables; some components reference `bg-[var(--color-background)]` which may resolve to white in light mode.
+3. **API Integrations**
+   - `CartCheckout.jsx` still imports only `orderService` and `cartService` but may contain leftover mock cart calculations (ensure all references to mock variables removed).
+   - `DynamicAddProduct.jsx` now uses real upload, but still has remnants of old `images` state handling (ensure all references updated).
+4. **Missing Imports / Unused Code**
+   - Ensure all files no longer import unused helpers (e.g., `date-fns`).
+   - Verify `uploadMiddleware.js` is used only for product image upload.
+5. **Routes & Controllers**
+   - `productRoutes.js` now includes `/upload` route – confirm `protect` and `admin` middlewares are applied (they are).
+   - `orderController.js` does not generate token for orders – token generation already present.
+6. **Performance / Error Handling**
+   - Several `try/catch` blocks return generic messages; could improve but not critical.
+7. **Testing & Lint**
+   - Ensure lint passes; any ESLint warnings about unused vars.
+8. **SEO & Accessibility**
+   - Ensure all interactive elements have accessible labels, alt texts for images (dynamic product images now have URLs). 
+   - Ensure proper meta tags (beyond scope now).
+
+Next steps: resolve mock data issues page by page, then review styling inconsistencies.
