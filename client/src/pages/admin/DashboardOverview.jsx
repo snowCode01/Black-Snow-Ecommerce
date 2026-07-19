@@ -1,16 +1,11 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, AreaChart, Area, PieChart, Pie, Cell } from 'recharts';
-import { DollarSign, Package, Users, Activity, TrendingUp, TrendingDown, MoreHorizontal, Eye, Edit, Trash2 } from 'lucide-react';
+import { XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, AreaChart, Area, PieChart, Pie, Cell } from 'recharts';
+import { DollarSign, Package, Users, Activity, TrendingUp, MoreHorizontal, Eye, Trash2 } from 'lucide-react';
 import { analyticsService, orderService, productService } from '../../services/api';
 
-// --- Mock Data ---
-// Revenue data will be computed from orders and stored in state.
-
-// Category distribution will be computed from products and stored in state.
-const COLORS = ['#0284c7', '#0d9488', '#f97316', '#64748b']; // Matching brand theme roughly
-
-
+// --- Theme Colors ---
+const COLORS = ['#0284c7', '#0d9488', '#f97316', '#64748b'];
 
 export const DashboardOverview = () => {
   const [orders, setOrders] = useState([]);
@@ -30,11 +25,10 @@ export const DashboardOverview = () => {
         orderService.getAllOrders(),
         productService.getProducts()
       ]);
-      // Set metrics and recent orders as before
+      
       setMetrics(analyticsRes.data);
       setOrders(ordersRes.data.slice(0, 5));
 
-      // Assume analytics response includes a revenueData array for the chart
       setRevenueData(analyticsRes.data.revenueData || []);
 
       // Compute category distribution from fetched products
@@ -214,16 +208,16 @@ export const DashboardOverview = () => {
               </PieChart>
             </ResponsiveContainer>
             <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-              <span className="text-2xl font-bold text-[var(--color-text-primary)]">4</span>
+              <span className="text-2xl font-bold text-[var(--color-text-primary)]">{categoryData.length}</span>
               <span className="text-xs text-[var(--color-text-secondary)] uppercase">Categories</span>
             </div>
           </div>
           {/* Legend */}
           <div className="mt-4 grid grid-cols-2 gap-2">
-            {CATEGORY_DATA.map((item, index) => (
+            {categoryData.map((item, index) => (
               <div key={item.name} className="flex items-center gap-2 cursor-pointer hover:opacity-80 transition-opacity">
-                <div className="w-3 h-3 rounded-full" style={{ backgroundColor: COLORS[index] }}></div>
-                <span className="text-sm font-semibold text-[var(--color-text-secondary)]">{item.name} ({item.value}%)</span>
+                <div className="w-3 h-3 rounded-full" style={{ backgroundColor: COLORS[index % COLORS.length] }}></div>
+                <span className="text-sm font-semibold text-[var(--color-text-secondary)]">{item.name} ({item.value})</span>
               </div>
             ))}
           </div>
